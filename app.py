@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import pickle
-import requests
+import requests,gzip
 
 # Fetch poster using movie title
 def fetch_poster_by_name(movie_name):
@@ -32,9 +32,17 @@ def recommend(movie):
     return recommended_movies, recommended_movies_posters
 
 # Load data
-movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
+import gzip, pickle
+
+# Load compressed files
+with gzip.open("movie_dict.pkl.gz", "rb") as f:
+    movies_dict = pickle.load(f)
+
+with gzip.open("similarity.pkl.gz", "rb") as f:
+    similarity = pickle.load(f)
+
 movies = pd.DataFrame(movies_dict)
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
 
 # Streamlit App
 st.set_page_config(page_title="Movie Recommender", layout="wide")
